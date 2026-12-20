@@ -1,0 +1,16 @@
+# Native build output
+/ClarityMap.exe
+/ClarityMap
+/ClarityMap.build-version
+*.test
+*.out
+
+# Local workspace and backups
+/data/
+/workspace.json
+ClarityMap-backup-*.json
+
+# Archives and system metadata
+*.zip
+.DS_Store
+Thumbs.db

@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Run ClarityMap
+Comment=Open ClarityMap, building it if necessary
+Exec=/bin/sh -c "exec /bin/sh \\"\\$(dirname -- \\"\\$1\\")/Run-Linux.sh\\" --from-desktop" sh %k
+Icon=applications-office
+Terminal=true
+Categories=Office;
+StartupNotify=false

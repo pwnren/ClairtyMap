@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f3">
+  <title>ClarityMap — Personal visual thinking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 15 7 7m9 8 9-8m-9 8v11" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" cy="7" r="3.5"/><circle cx="25" cy="7" r="3.5"/><circle cx="16" cy="26" r="3.5"/><circle cx="16" cy="15" r="5"/></svg></span><div><strong>ClarityMap</strong><small>Personal visual workspace</small></div></div>
+      <button class="primary wide" id="newBoard">＋ New board</button>
+      <div class="sidebar-label"><span>YOUR BOARDS</span><span id="boardCount"></span></div>
+      <nav id="boards" aria-label="Your boards"></nav>
+      <div class="sidebar-bottom"><div class="local"><span class="dot"></span> Private · stored on this computer</div><button class="quiet wide" id="exportAll">↓ Export backup</button><button class="quiet wide" id="importAll">↑ Import backup</button><button class="quiet wide" id="theme">◐ Appearance</button><input type="file" accept=".json,application/json" hidden id="fileInput"></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="board-heading"><div class="eyebrow" id="modeLabel">MIND MAP</div><input id="boardTitle" class="board-title" aria-label="Board title" maxlength="100"></div>
+        <div class="header-actions"><span id="saveStatus" role="status">Loading…</span><button id="focus" title="Hide side panels">Focus mode</button><button id="exportBoard" title="Export this map as PDF, Visio, PowerPoint or SVG">Export map</button><button class="danger-icon" id="deleteBoard" title="Delete board" aria-label="Delete board">×</button></div>
+      </header>
+      <div class="toolbar" aria-label="Diagram tools">
+        <div class="toolgroup"><button id="addNode" class="accent">＋ Node</button><button id="addChild">＋ Branch</button><button id="connect">↗ Connect</button></div>
+        <div class="separator"></div>
+        <div class="toolgroup"><button id="undo" title="Undo (Ctrl+Z)">↶ Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">↷ Redo</button><button id="fit">Fit view</button></div>
+        <div class="separator"></div>
+        <div class="toolgroup"><button id="zoomOut" aria-label="Zoom out">−</button><span id="zoomLabel">100%</span><button id="zoomIn" aria-label="Zoom in">＋</button></div>
+      </div>
+      <section class="canvas-wrap" id="canvas" aria-label="Visual mapping canvas" tabindex="0">
+        <div class="canvas-hint" id="canvasHint">Drag a node to move it · Drag empty space to pan</div>
+        <div id="world" class="world">
+          <svg id="edges" class="edges" xmlns="http://www.w3.org/2000/svg" aria-label="Connections"></svg>
+          <div id="nodes"></div>
+        </div>
+        <div id="empty" class="empty" hidden><strong>Start with a thought.</strong><p>Add your first node, then connect ideas as you go.</p><button class="primary" id="emptyAdd">＋ Add a node</button></div>
+        <div class="canvas-footer"><span id="counts"></span><span>Double-click blank space to add a node</span></div>
+      </section>
+      <footer class="bottom"><span><span class="dot"></span> One idea at a time.</span><span id="selectionHint">Select a node to edit it.</span></footer>
+    </main>
+    <aside class="inspector">
+      <div class="panel-head"><div><div class="eyebrow">WORKSPACE</div><h2 id="panelHeading">Organize thoughts</h2></div><button id="hideInspector" class="iconbtn" aria-label="Hide details">›</button></div>
+      <div class="panel-tabs" role="tablist"><button role="tab" id="detailsTab" aria-selected="true">Details</button><button role="tab" id="tasksTab" aria-selected="false">Checklist <span id="taskBadge"></span></button><button role="tab" id="inboxTab" aria-selected="false">Ideas</button></div>
+      <section id="detailsPanel" class="panel-body">
+        <div id="noSelection"><div class="welcome-symbol">✳</div><h3>Your thinking space</h3><p>Select any node to edit its title, details, color and shape. Break a complex idea into smaller pieces using branches.</p><div class="tip">For problem solving, begin with what you know, then map possible causes and next steps.</div></div>
+        <div id="nodeDetails" hidden>
+          <label for="nodeTitle">Node title</label><textarea id="nodeTitle" rows="2" maxlength="180" placeholder="One clear thought"></textarea>
+          <label for="nodeNotes">Notes / evidence</label><textarea id="nodeNotes" rows="6" maxlength="20000" placeholder="What do I know? What do I need to verify?"></textarea>
+          <div class="two-cols"><div><label for="nodeShape">Shape</label><select id="nodeShape"><option value="card">Card</option><option value="start">Start / end</option><option value="decision">Decision</option><option value="process">Process</option></select></div><div><label for="nodeStatus">Status</label><select id="nodeStatus"><option value="open">Open</option><option value="progress">In progress</option><option value="done">Complete</option></select></div></div>
+          <label>Color</label><div id="colors" class="colors"></div>
+          <label for="linkLabel">Connections</label><div id="linkList"></div>
+          <div class="action-stack"><button id="duplicateNode">Duplicate node</button><button class="danger" id="deleteNode">Delete node</button></div>
+        </div>
+        <div id="edgeDetails" hidden>
+          <h3>Connection</h3><p id="edgeRoute"></p><label for="edgeLabel">Label</label><input id="edgeLabel" placeholder="e.g. Yes, leads to, possible cause" maxlength="80"><label for="edgeDirection">Direction</label><select id="edgeDirection"><option value="arrow">Arrow</option><option value="line">Line</option></select><button id="deleteEdge" class="danger wide">Remove connection</button>
+        </div>
+      </section>
+      <section id="tasksPanel" class="panel-body" hidden><h3>Board checklist</h3><p>Keep next steps visible. Check them off as you go.</p><div class="progress-wrap"><div id="progressBar"></div></div><div id="taskProgress" class="muted"></div><form id="taskForm" class="entry-form"><input id="taskText" placeholder="Add a next step…" maxlength="250" required><button aria-label="Add task" class="primary">＋</button></form><div id="tasks"></div></section>
+      <section id="inboxPanel" class="panel-body" hidden><h3>Idea inbox</h3><p>Write thoughts here before deciding how they fit together.</p><form id="ideaForm" class="entry-form"><input id="ideaText" placeholder="Capture a thought…" maxlength="250" required><button aria-label="Add idea" class="primary">＋</button></form><div id="ideas"></div></section>
+    </aside>
+    <button id="showInspector" hidden>Show details</button>
+  </div>
+  <dialog id="newDialog"><form method="dialog" id="newForm"><div class="dialog-head"><div><h2>Choose a starting point</h2><p>Choose the structure that fits how you're thinking.</p></div><button type="button" id="closeDialog" aria-label="Close">×</button></div><label for="newTitle">Board name</label><input id="newTitle" maxlength="100" placeholder="My next idea"><div id="templates" class="templates"></div><div class="dialog-footer"><button type="button" id="cancelDialog">Cancel</button><button id="createBoard" class="primary" type="submit">Create board</button></div></form></dialog>
+  <dialog id="confirmDialog"><form method="dialog"><h2 id="confirmTitle">Confirm</h2><p id="confirmText"></p><div class="dialog-footer"><button value="cancel">Cancel</button><button value="yes" class="danger" id="confirmYes">Continue</button></div></form></dialog>
+  <dialog id="exportDialog"><div class="dialog-head"><div><h2>Export map</h2><p>Export the current diagram with its node titles and labeled connections.</p></div><button id="closeExport" aria-label="Close" type="button">×</button></div>
+    <div class="templates export-formats">
+      <button class="template" id="exportPDF" type="button"><span class="format-icon pdf-icon">PDF</span><span><strong>PDF document</strong><small>Printable, high-resolution visual map.</small></span></button>
+      <button class="template" id="exportVSDX" type="button"><span class="format-icon visio-icon">V</span><span><strong>Visio drawing (.vsdx)</strong><small>Editable shapes, labels and connections.</small></span></button>
+      <button class="template" id="exportPPTX" type="button"><span class="format-icon pptx-icon">P</span><span><strong>PowerPoint (.pptx)</strong><small>Editable map on a single slide.</small></span></button>
+      <button class="template" id="exportSVG" type="button"><span class="format-icon svg-icon">SVG</span><span><strong>Vector image (.svg)</strong><small>Scalable graphic for documents.</small></span></button>
+    </div>
+    <p class="export-note">Use Export backup to preserve all boards, full notes, checklists and ideas.</p>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="pptx-template.js"></script>
+  <script src="exports.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
