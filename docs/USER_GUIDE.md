@@ -1,4 +1,4 @@
-# ClarityMap — Private visual thinking workspace
+# ClarityMap — Visual Thinking Workspace
 
 ClarityMap is a local visual mapping tool. Its Go server runs only
 on your own computer. The interface is displayed in your default web browser;
