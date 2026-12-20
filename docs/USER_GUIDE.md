@@ -3,7 +3,7 @@
 ClarityMap is a local visual mapping tool. Its Go server runs only
 on your own computer. The interface is displayed in your default web browser;
 the diagrams, editor and all assets are bundled into the Go executable. No
-account, cloud service, online AI, third-party libraries, or internet connection
+account, cloud service, or internet connection
 is required to use the app after building it.
 
 ## Run on Windows
