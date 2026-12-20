@@ -6,7 +6,7 @@ the diagrams, editor and all assets are bundled into the Go executable. No
 account, cloud service, or internet connection
 is required to use the app after building it.
 
-## Run on Windows
+## Windows
 
 1. Extract the entire ZIP to a folder you can write to, such as Documents\ClarityMap.
 2. If the Go compiler is not installed, install Go 1.22 or newer from
@@ -18,7 +18,7 @@ is required to use the app after building it.
 
 If the browser does not open, copy the local URL printed in the console.
 
-## Linux — easy setup
+## Linux
 
 Compatible by design with Linux on both x86-64 and ARM64: compile on the Linux
 computer using its own Go compiler, without a C compiler, Node.js, npm,
