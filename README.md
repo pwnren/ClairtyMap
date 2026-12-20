@@ -6,10 +6,9 @@ ClarityMap is a lightweight, local visual thinking and organization application 
 
 Designed for visual thinkers who benefit from externalizing information rather than relying solely on memory. Assists to organize thoughts, visualize relationships, reduce cognitive overload, and approach complex problems through structured visual mapping.
 
-<!-- Add your screenshot as screenshots/preview.png, then uncomment:
 ## Preview
-![ClarityMap interface](screenshots/preview.png)
--->
+![ClarityMap interface](screenshots/preview.PNG)
+
 
 ## Features
 
