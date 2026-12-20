@@ -32,7 +32,11 @@ Run `Run-Windows.bat`.
 ### Linux
 
 ```bash
-sh Run-Linux.sh
+sudo apt update && sudo apt install -y git golang-go xdg-utils && \
+cd "$HOME" && \
+git clone https://github.com/pwnren/ClairtyMap.git && \
+cd ClairtyMap && \
+sh Install-Linux.sh
 ```
 
 To install an applications-menu launcher:
